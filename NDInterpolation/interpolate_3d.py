@@ -7,6 +7,7 @@ class Interpolate_3D:
     def __init__(self):
         self.triangulation = None
         self.interpolation = None
+        self.load_interpolation = True # try to load interpolation unless triangulation check failed
     
     def is_ready(self):
         return self.triangulation and self.interpolation
@@ -53,6 +54,7 @@ class Interpolate_3D:
                     print(" *** invalid triangulation! clearing exisiting triangulation and interpolation.")
                     self.triangulation = None
                     self.interpolation = None
+                    self.load_interpolation = False
 
         # perform triangulation and save it
         if self.triangulation is None:    
@@ -83,7 +85,7 @@ class Interpolate_3D:
         shape = x.shape
         simplices = None
 
-        if interpolation_filename:
+        if interpolation_filename and self.load_interpolation:
             try:
                 print("  try to load interpolation indices and weights for",
                       "meshgrid from", interpolation_filename, end=" ... ")
@@ -103,7 +105,7 @@ class Interpolate_3D:
                 print("  file not found - generating data for interpolation.")
 
 
-        if simplices_filename:
+        if simplices_filename and self.load_interpolation:
             try:
                 print("  try to load triangulation simplices for meshgrid from", simplices_filename, end=" ... ")
                 with Measure_Runtime(): #  
