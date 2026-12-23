@@ -121,7 +121,7 @@ class Interpolate_3D:
                     [x, y, z], 
                     axes=[i+1 for i in range(m)] + [0]))
             if simplices_filename:
-                print("  saving triangulation simplices for meshgrid to ", filename, end=" ... ")
+                print("  saving triangulation simplices for meshgrid to ", simplices_filename, end=" ... ")
                 with Measure_Runtime():
                     with open(simplices_filename, 'wb') as f:
                         pickle.dump(simplices, 
